@@ -11,6 +11,10 @@
 
 #include <optional>
 
+#ifndef TIME_UTC
+#define TIME_UTC 1
+#endif
+
 typedef struct pcap_hdr_s {
         quint32 magic_number;   /* magic number */
         quint16 version_major;  /* major version number */

@@ -10,6 +10,7 @@ extern "C" {
 #include "qdltimporter.h"
 
 #include <time.h>
+#include <sys/timeb.h>
 
 QDltImporter::QDltImporter(QFile *outputfile, QStringList fileNames, QObject *parent) :
     QThread(parent)
@@ -803,7 +804,7 @@ DltStorageHeader QDltImporter::makeDltStorageHeader(std::optional<DltStorageHead
         result.seconds = static_cast<time_t>(ts->sec);
         result.microseconds = static_cast<int32_t>(ts->usec);
     } else {
-        if (struct timespec ts; timespec_get(&ts, TIME_UTC)) {
+        if (struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts)) {//timespec_get(&ts, TIME_UTC)) {
             result.seconds = static_cast<uint32_t>(ts.tv_sec);
             result.microseconds = static_cast<int32_t>(ts.tv_nsec / 1000);
         } else {
