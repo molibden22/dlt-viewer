@@ -176,6 +176,8 @@ MainWindow::MainWindow(QWidget *parent) :
     /* start timer for autoconnect */
     connect(&timer, SIGNAL(timeout()), this, SLOT(timeout())); // we want to start the timer only when an ECU connection is active
 
+    connect(&searchInLoopTimer, SIGNAL(timeout()), this, SLOT(searchInLoopTimeout()));
+
     restoreGeometry(settings->geometry);
     restoreState(settings->windowState);
 
@@ -536,9 +538,11 @@ void MainWindow::initView()
 
     /* Point scroll toggle button to right place */
     scrollButton = mainActions.at(ToolbarPosition::AutoScroll);
+    scrollSearchResultsButton = mainActions.at(ToolbarPosition::AutoScrollResults);
 
     /* Update the scrollbutton status */
     updateScrollButton();
+    updateScrollSearchResultsButton();
 
     /* Add shortcut to apply config */
     QAction *applyConfig = new QAction(this);
@@ -2385,6 +2389,7 @@ void MainWindow::on_action_menuFile_Settings_triggered()
         }
 
         updateScrollButton();
+        updateScrollSearchResultsButton();
 
         if(loggingOnlyMode!=settings->loggingOnlyMode)
         {
@@ -3864,6 +3869,14 @@ void MainWindow::timeout()
             }
         } // for ecuItem
         checkConnectionState();
+}
+
+void MainWindow::searchInLoopTimeout()
+{
+    if(!searchInput->input()->text().isEmpty())
+    {
+        emit searchInput->input()->returnPressed();
+    }
 }
 
 void MainWindow::error(QAbstractSocket::SocketError /* socketError */)
@@ -5691,6 +5704,14 @@ void MainWindow::updateScrollButton()
     pluginManager.autoscrollStateChanged(settings->autoScroll);
 }
 
+void MainWindow::updateScrollSearchResultsButton()
+{
+    // Mapping: variable to button
+    scrollSearchResultsButton->setChecked(settings->autoScrollSearchResults);
+
+    // inform plugins about changed autoscroll status
+    //pluginManager.autoscrollStateChanged(settings->autoScroll);
+}
 
 void MainWindow::updateRecentFileActions()
 {
@@ -7848,6 +7869,32 @@ void MainWindow::on_actionAutoScroll_triggered(bool checked)
     pluginManager.autoscrollStateChanged(settings->autoScroll);
 }
 
+void MainWindow::on_actionSearchInLoop_triggered(bool checked)
+{
+    //timer
+    if (checked) {
+        searchInLoopTimer.start(10000);
+    }
+    else{
+        searchInLoopTimer.stop();
+    }
+}
+
+void MainWindow::on_actionAutoScrollSearchResults_triggered(bool checked)
+{
+    int autoScrollSearchResultsOld = settings->autoScrollSearchResults;
+
+    // Mapping: button to variable
+    settings->autoScrollSearchResults = (checked?Qt::Checked:Qt::Unchecked);
+
+    if (autoScrollSearchResultsOld!=settings->autoScrollSearchResults)
+        settingsDlg->writeSettings(this);
+
+    // inform plugins about changed autoScrollSearchResults status
+    //pluginManager.autoScrollSearchResultsStateChanged(settings->autoScrollSearchResults);
+}
+
+
 void MainWindow::on_actionConnectAll_triggered()
 {
     connectAll();
@@ -8070,6 +8117,10 @@ void MainWindow::searchTableRenewed()
         ui->dockWidgetSearchIndex->setWindowTitle(hits);
     }
     m_searchtableModel->modelChanged();
+
+    if(settings->autoScrollSearchResults) {
+        ui->tableView_SearchIndex->scrollToBottom();
+    }
 }
 
 

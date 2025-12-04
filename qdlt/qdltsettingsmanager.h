@@ -92,6 +92,7 @@ public:
     int autoConnect; // project and local setting
     int supportDLTv2Decoding; // project and local setting
     int autoScroll; // project and local setting
+    int autoScrollSearchResults; // project and local setting
     int autoMarkFatalError; // local and local setting
     int autoMarkWarn; // project and local setting
     int autoMarkMarker; // project and local setting

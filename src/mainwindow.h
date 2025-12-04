@@ -88,12 +88,14 @@ namespace ToolbarPosition {
      * SearchToolbarPosition::FindXXX + 1.
      */
     enum SearchToolbarPosition {
-        Search          = 0,
-        Regexp          = 1,
-        SearchList      = 2,
-        // Separator    = 3,
-        FindPrevious    = 4,
-        FindNext        = 5
+        Search              = 0,
+        Regexp              = 1,
+        SearchList          = 2,
+        // Separator        = 3,
+        FindPrevious        = 4,
+        FindNext            = 5,
+        AutoScrollResults   = 6,
+        SearchInLoop        = 7
     };
 }
 
@@ -120,6 +122,9 @@ private:
     Ui::MainWindow *ui;
     /* Timer for connecting to ECUs */
     QTimer timer;
+
+    /* Timer for search In Loop */
+    QTimer searchInLoopTimer;
 
     /* Timer for draw Event */
     QTimer draw_timer;
@@ -173,6 +178,8 @@ private:
 
     /* Toggle buttons */
     QAction *scrollButton;
+    QAction *scrollSearchResultsButton;
+    QAction *loopSearchButton;
 
     QList<QAction *> m_searchActions;
 
@@ -528,11 +535,13 @@ private slots:
     void error(QAbstractSocket::SocketError);
     void readyRead();
     void timeout();
+    void searchInLoopTimeout();
     void draw_timeout();
     void connectAll();
     void disconnectAll();
     void applySettings();
     void updateScrollButton();
+    void updateScrollSearchResultsButton();
     void openRecentFile();
     void openRecentProject();
     void openRecentFilters();
@@ -542,6 +551,8 @@ private slots:
     void sectionInTableDoubleClicked(int logicalIndex);
     void on_actionJump_To_triggered();
     void on_actionAutoScroll_triggered(bool checked);
+    void on_actionSearchInLoop_triggered(bool checked);
+    void on_actionAutoScrollSearchResults_triggered(bool checked);
     void on_actionConnectAll_triggered();
     void on_actionDisconnectAll_triggered();
 
