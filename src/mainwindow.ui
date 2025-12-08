@@ -307,6 +307,8 @@
    <addaction name="separator"/>
    <addaction name="actionFindPrevious"/>
    <addaction name="actionFindNext"/>
+   <addaction name="actionSearchInLoop"/>
+   <addaction name="actionAutoScrollSearchResults"/>
   </widget>
   <widget class="QStatusBar" name="statusBar"/>
   <widget class="QDockWidget" name="dockWidgetProject">
@@ -1671,6 +1673,42 @@
   <action name="actionShortcuts_List">
    <property name="text">
     <string>Shortcuts List</string>
+   </property>
+  </action>
+  <action name="actionSearchInLoop">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/resource.qrc">
+     <normaloff>:/toolbar/png/system-searchInLoop.png</normaloff>:/toolbar/png/system-searchInLoop.png</iconset>
+   </property>
+   <property name="text">
+    <string>SearchInLoop</string>
+   </property>
+   <property name="toolTip">
+    <string>While active trigger search in loop</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionAutoScrollSearchResults">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/resource.qrc">
+     <normaloff>:/toolbar/png/system-search-go-bottom.png</normaloff>:/toolbar/png/system-search-go-bottom.png</iconset>
+   </property>
+   <property name="text">
+    <string>Auto Scroll Search Results</string>
+   </property>
+   <property name="toolTip">
+    <string>Scroll automatically to the end of the search list when search trigerred.</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
    </property>
   </action>
  </widget>
