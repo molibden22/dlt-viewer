@@ -77,6 +77,7 @@
 #include "qdltctrlmsg.h"
 #include "ecutree.h"
 
+bool debugMessages = 0;
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -4440,6 +4441,10 @@ void MainWindow::onSearchresultsTableSelectionChanged(const QItemSelection & sel
 
 void MainWindow::controlMessage_ReceiveControlMessage(EcuItem *ecuitem, const QDltMsg &msg)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_ReceiveControlMessage" << ecuitem->id;
+    }
     try {
         auto ctrlMsg = qdlt::msg::payload::parse(
                     msg.getPayload(), msg.getEndianness() == QDlt::DltEndiannessBigEndian);
@@ -4458,6 +4463,10 @@ void MainWindow::controlMessage_ReceiveControlMessage(EcuItem *ecuitem, const QD
                             }
 
                             if (payload.status == 6 || payload.status == 7) {
+                                if(debugMessages && (ecuitem->id == "8124"))
+                                {
+                                    qDebug() << "payload.status 6 or 7";
+                                }
                                 for (const auto& app : payload.apps) {
                                     for (const auto& ctx : app.ctxs) {
                                         controlMessage_SetContext(ecuitem, app.id, ctx.id, ctx.description,
@@ -4504,6 +4513,10 @@ void MainWindow::controlMessage_ReceiveControlMessage(EcuItem *ecuitem, const QD
 
 void MainWindow::controlMessage_SendControlMessage(EcuItem* ecuitem,DltMessage &msg, QString appid, QString contid)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_SendControlMessage" << ecuitem->id << "|app:" << appid << "|ctid:" << contid;
+    }
     QByteArray data;
     QDltMsg qmsg;
 
@@ -4623,6 +4636,11 @@ void MainWindow::controlMessage_SendControlMessage(EcuItem* ecuitem,DltMessage &
 
 void MainWindow::controlMessage_WriteControlMessage(DltMessage &msg, QString appid, QString contid)
 {
+    if(debugMessages)
+    {
+        qDebug() << "MainWindow::controlMessage_WriteControlMessage |app:" << appid << "|ct:" << contid;
+    }
+
     QByteArray data;
     QDltMsg qmsg;
 
@@ -4827,7 +4845,11 @@ void MainWindow::on_action_menuDLT_Get_Log_Info_triggered()
 
 void MainWindow::controlMessage_SetLogLevel(EcuItem* ecuitem, QString app, QString con,int log_level)
 {
-    DltMessage msg;
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_SetLogLevel:" << ecuitem->id << "|app:" << app << "|ctid:" << con << "|log:" << log_level;
+    }
+        DltMessage msg;
 
     /* initialise new message */
     dlt_message_init(&msg,0);
@@ -4841,11 +4863,40 @@ void MainWindow::controlMessage_SetLogLevel(EcuItem* ecuitem, QString app, QStri
     req->service_id = DLT_SERVICE_ID_SET_LOG_LEVEL;
     dlt_set_id(req->apid,app.toLatin1());
     dlt_set_id(req->ctid,con.toLatin1());
+    // //--------------------------------
+    // if(debugMessages && (ecuitem->id == "8124"))
+    // {
+    //     //auto logLevelOld = req->log_level;
+
+    //     for (int i = 0; i < ecuitem->childCount(); ++i)
+    //     {
+    //         //qDebug() << "for loop";
+    //         auto appitem = ecuitem->child(i);
+    //         if((appitem->checkState(0) == Qt::Checked) && log_level != 6)
+    //         {
+    //             req->log_level = 5;
+    //             qDebug() << "->    " << appitem->text(0) << " | " << con << "for loop if checked: changed log_level in msg req from: " << log_level << " to: " << QString::number(req->log_level,10);
+    //         }
+    //     }
+    // }
+    // else
+    // {
+    //    req->log_level = log_level;
+    // }
+    // //--------------------------------
     req->log_level = log_level;
     dlt_set_id(req->com,"remo");
 
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "-->SetLogLevel internal call()";
+    }
     /* send message */
     controlMessage_SendControlMessage(ecuitem,msg,QString(""),QString(""));
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "-->SetLogLevel end call()";
+    }
 
     /* free message */
     dlt_message_free(&msg,0);
@@ -4853,6 +4904,11 @@ void MainWindow::controlMessage_SetLogLevel(EcuItem* ecuitem, QString app, QStri
 
 void MainWindow::controlMessage_SetDefaultLogLevel(EcuItem* ecuitem, int status)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "controlMessage_SetDefaultLogLevel:" << ecuitem->id << "|status:" << status;
+    }
+
     DltMessage msg;
 
     /* initialise new message */
@@ -4868,8 +4924,16 @@ void MainWindow::controlMessage_SetDefaultLogLevel(EcuItem* ecuitem, int status)
     req->log_level = status;
     dlt_set_id(req->com,"remo");
 
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetDefaultLogLevel internal call()" << " -> req->log_level = " << status;
+    }
     /* send message */
     controlMessage_SendControlMessage(ecuitem,msg,QString(""),QString(""));
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetDefaultLogLevel end call()";
+    }
 
     /* free message */
     dlt_message_free(&msg,0);
@@ -4877,6 +4941,11 @@ void MainWindow::controlMessage_SetDefaultLogLevel(EcuItem* ecuitem, int status)
 
 void MainWindow::controlMessage_SetTraceStatus(EcuItem* ecuitem,QString app, QString con,int status)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_SetTraceStatus:" << ecuitem->id << "|app:" << app << "|con:" << con << "|status:" << status;
+    }
+
     DltMessage msg;
 
     /* initialise new message */
@@ -4894,8 +4963,16 @@ void MainWindow::controlMessage_SetTraceStatus(EcuItem* ecuitem,QString app, QSt
     req->log_level = status;
     dlt_set_id(req->com,"remo");
 
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetTraceStatus internal call()" << " -> req->log_level = " << status;
+    }
     /* send message */
     controlMessage_SendControlMessage(ecuitem,msg,QString(""),QString(""));
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetTraceStatus end call()";
+    }
 
     /* free message */
     dlt_message_free(&msg,0);
@@ -4904,6 +4981,11 @@ void MainWindow::controlMessage_SetTraceStatus(EcuItem* ecuitem,QString app, QSt
 
 void MainWindow::controlMessage_SetDefaultTraceStatus(EcuItem* ecuitem, int status)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_SetDefaultTraceStatus:" << ecuitem->id << "|status:" << status;
+    }
+
     DltMessage msg;
 
     /* initialise new message */
@@ -4919,8 +5001,16 @@ void MainWindow::controlMessage_SetDefaultTraceStatus(EcuItem* ecuitem, int stat
     req->log_level = status;
     dlt_set_id(req->com,"remo");
 
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetDefaultTraceStatus internal call()" << " -> req->log_level = " << status;
+    }
     /* send message */
     controlMessage_SendControlMessage(ecuitem,msg,QString(""),QString(""));
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "->SetDefaultTraceStatus end call()";
+    }
 
     /* free message */
     dlt_message_free(&msg,0);
@@ -5390,6 +5480,10 @@ void MainWindow::controlMessage_SetApplication(EcuItem *ecuitem, QString apid, Q
 
 void MainWindow::controlMessage_SetContext(EcuItem *ecuitem, QString apid, QString ctid,QString ctdescription,int log_level,int trace_status)
 {
+    if(debugMessages && (ecuitem->id == "8124"))
+    {
+        qDebug() << "MainWindow::controlMessage_SetContext" << ecuitem->id << "|app:" << apid << "|ctid" << ctid << "|log:" << log_level << "|tr_st:" << trace_status ;
+    }
     if (auto appitem = ecuitem->find(apid); appitem) {
 
         ContextItem *conitem = nullptr;
@@ -5409,6 +5503,26 @@ void MainWindow::controlMessage_SetContext(EcuItem *ecuitem, QString apid, QStri
         conitem->tracestatus = trace_status;
         conitem->description = ctdescription;
         conitem->status = ContextItem::valid;
+
+        if(debugMessages && (ecuitem->id == "8124"))
+            qDebug() << "----> found app & ct -> in app: " << apid << " for ct:" << ctid << " set loglvl: " << conitem->loglevel << " & trace stat:" << conitem->tracestatus;
+        if(conitem->parent()->checkState(0)) //checked
+        {
+            if(log_level < 5) //lower than debug //!= 6 //non verbose
+            {
+                conitem->loglevel = 5; //debug  6;//verbose
+                qDebug() << "----> changed    -> in app: " << apid << "     ct:" << ctid << " new loglvl: " << conitem->loglevel;
+            }
+            if(trace_status != -1) //non default)
+            {
+                conitem->tracestatus = -1;
+                qDebug() << "----> changed    -> in app: " << apid << "     ct:" << ctid << " new trace stat.:" << conitem->tracestatus;
+            }
+            qDebug() << "----> sending    -> to app: " << apid << "  to ct:" << ctid << " new loglvl: " << conitem->loglevel << " & trace stat.:" << conitem->tracestatus;
+            controlMessage_SetLogLevel(ecuitem, apid, ctid,conitem->loglevel);
+            qDebug() << "----> sent       -> to app: " << apid << "  to ct:" << ctid << " new loglvl: " << conitem->loglevel << " & trace stat.:" << conitem->tracestatus;
+        }
+
         conitem->update();
     } else {
         appitem = new ApplicationItem(ecuitem);
@@ -5425,7 +5539,7 @@ void MainWindow::controlMessage_SetContext(EcuItem *ecuitem, QString apid, QStri
         conitem->status = ContextItem::valid;
         conitem->update();
         appitem->addChild(conitem);
-    }
+    }  
 }
 
 void MainWindow::controlMessage_Timezone(int timezone, unsigned char dst)

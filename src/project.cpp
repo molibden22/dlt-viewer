@@ -262,7 +262,9 @@ ApplicationItem *EcuItem::find(const QString &apid) const {
 ApplicationItem::ApplicationItem(QTreeWidgetItem *parent)
     : QTreeWidgetItem(parent,application_type)
 {
-
+    auto flags = this->flags();
+    setFlags(flags | Qt::ItemIsUserCheckable);
+    setCheckState(0,Qt::Unchecked);
 }
 
 ApplicationItem::~ApplicationItem()
