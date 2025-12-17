@@ -3874,7 +3874,7 @@ void MainWindow::timeout()
 
 void MainWindow::searchInLoopTimeout()
 {
-    if(!searchInput->input()->text().isEmpty())
+    if(!searchInput->input()->text().isEmpty() && !isSearchOngoing)
     {
         emit searchInput->input()->returnPressed();
     }
