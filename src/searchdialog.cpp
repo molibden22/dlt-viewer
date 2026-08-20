@@ -140,6 +140,11 @@ bool SearchDialog::getSearchFromBeginning()
     return (ui->radioButtonPosBeginning->isChecked());
 }
 
+bool SearchDialog::getSearchFromLastResult()
+{
+    return (ui->radioButtonLastResult->isChecked());
+}
+
 void SearchDialog::setStartLine(long int start)
 {
   startLine=start;
@@ -236,7 +241,7 @@ int SearchDialog::find()
 
     if ( true == getSearchFromBeginning() )
     {
-      //qDebug() << "Start from the beginning" << __LINE__;
+      qDebug() << "Start from the beginning" << __LINE__;
     }
     else
     {
@@ -337,7 +342,29 @@ int SearchDialog::find()
      fIs_APID_CTID_requested = false;
     }
 
-    findMessages(startLine,searchBorder,searchTextRegExpression);
+
+    if (getSearchFromLastResult() == true)
+    {
+        startLine = lastCheckedLine;
+        qDebug() << " LastResult_startLine: " << startLine;
+        searchBorder = file->sizeFilter()==0?0:file->sizeFilter()-1;
+        qDebug() << " LastResult_searchBorder: " << searchBorder;
+        lastCheckedLine = searchBorder;
+        qDebug() << " LastResult_lastCheckedLine: " << lastCheckedLine;
+
+        findMessages(startLine,searchBorder,searchTextRegExpression);
+
+        // if ( 0 < m_searchtablemodel->get_SearchResultListSize())
+        // {
+        //     //startLine = m_searchtablemodel->get_SearchResultListSize() - 1;
+        // }
+    }
+    else
+    {
+        findMessages(startLine,searchBorder,searchTextRegExpression);
+    }
+
+    //findMessages(startLine,searchBorder,searchTextRegExpression);
 
     emit searchProgressChanged(false);
 

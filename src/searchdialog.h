@@ -101,6 +101,8 @@ private:
 
     QHash<QString, QList <unsigned long>> cachedHistoryKey;
 
+    long int lastCheckedLine = 0;
+
     void setRegExp(bool regExp);
     void addToSearchIndex(long int searchLine);
     void findMessages(long int searchLine, long int searchBorder, QRegularExpression &searchTextRegExp);
@@ -117,6 +119,7 @@ private:
     int find();
 
     bool getSearchFromBeginning();
+    bool getSearchFromLastResult();
     bool getHeader();
     bool getPayload();
     bool getCaseSensitive();
