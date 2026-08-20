@@ -22,6 +22,7 @@
 #include <QStyleFactory>
 
 #include <qdltoptmanager.h>
+#include <LicenseManager.h>
 
 #include "mainwindow.h"
 
@@ -46,6 +47,15 @@ int main(int argc, char *argv[])
 
     QApplication a(argc, argv);
     QDltOptManager::getInstance()->parse(a.arguments());
+
+    if (!LicenseManager::startup())
+    {
+        QMessageBox::critical(nullptr,
+                              "DLT Viewer",
+                              "License not found or expired.");
+
+        return 0;
+    }
 
     MainWindow w;
     w.show();

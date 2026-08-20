@@ -53,6 +53,12 @@ add_executable(dlt-viewer
     resources/dlt_viewer.rc
     ecutree.h
     ecutree.cpp
+    LicenseManager.cpp
+    LicenseManager.h
+    MachineID.cpp
+    MachineID.h
+    LicenseInfo.h
+
 )
 
 target_link_libraries(dlt-viewer
