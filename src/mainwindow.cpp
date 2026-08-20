@@ -539,7 +539,7 @@ void MainWindow::initView()
 
     /* Point scroll toggle button to right place */
     scrollButton = mainActions.at(ToolbarPosition::AutoScroll);
-    scrollSearchResultsButton = mainActions.at(ToolbarPosition::AutoScrollResults);
+    scrollSearchResultsButton = m_searchActions.at(ToolbarPosition::SearchToolbarPosition::AutoScrollResults);
 
     /* Update the scrollbutton status */
     updateScrollButton();

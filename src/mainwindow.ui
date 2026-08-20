@@ -303,12 +303,12 @@
    </attribute>
    <addaction name="actionFind"/>
    <addaction name="actionRegExp"/>
+   <addaction name="actionSearchInLoop"/>
+   <addaction name="actionAutoScrollSearchResults"/>
    <addaction name="actionSearchList"/>
    <addaction name="separator"/>
    <addaction name="actionFindPrevious"/>
    <addaction name="actionFindNext"/>
-   <addaction name="actionSearchInLoop"/>
-   <addaction name="actionAutoScrollSearchResults"/>
   </widget>
   <widget class="QStatusBar" name="statusBar"/>
   <widget class="QDockWidget" name="dockWidgetProject">
@@ -1687,7 +1687,7 @@
     <string>SearchInLoop</string>
    </property>
    <property name="toolTip">
-    <string>While active trigger search in loop</string>
+    <string>While active trigger searching in loop</string>
    </property>
    <property name="menuRole">
     <enum>QAction::NoRole</enum>

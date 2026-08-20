@@ -90,12 +90,12 @@ namespace ToolbarPosition {
     enum SearchToolbarPosition {
         Search              = 0,
         Regexp              = 1,
-        SearchList          = 2,
-        // Separator        = 3,
-        FindPrevious        = 4,
-        FindNext            = 5,
-        AutoScrollResults   = 6,
-        SearchInLoop        = 7
+        SearchInLoop        = 2,
+        AutoScrollResults   = 3,
+        SearchList          = 4,
+        // Separator        = 5,
+        FindPrevious        = 6,
+        FindNext            = 7
     };
 }
 
