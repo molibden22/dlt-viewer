@@ -16,7 +16,7 @@ if "%QTVER%"=="" (
    if "%QTNO%"=="5" (
 		set QTVER=5.15.2
    )  else (
-		set QTVER=6.7.3
+		set QTVER=6.9.3
    )
 )
 
@@ -24,9 +24,9 @@ if "%MSVC_VER%"=="" (
     set MSVC_VER=2022
 )
 
-if exist "C:\Program Files\Microsoft Visual Studio\%MSVC_VER%\Enterprise\VC\Auxiliary\Build" (
+if exist "C:\Program Files\Microsoft Visual Studio\%MSVC_VER%\Community\VC\Auxiliary\Build" (
     REM Visual Studio Community Edition
-	if "%MSVC_DIR%"=="" set "MSVC_DIR=C:\Program Files\Microsoft Visual Studio\%MSVC_VER%\Enterprise\VC\Auxiliary\Build"
+	if "%MSVC_DIR%"=="" set "MSVC_DIR=C:\Program Files\Microsoft Visual Studio\%MSVC_VER%\Community\VC\Auxiliary\Build"
 ) else if exist "C:\Program Files (x86)\Microsoft Visual Studio\%MSVC_VER%\Professional\VC\Auxiliary\Build" (
     REM Visual Studio Professional
 	if "%MSVC_DIR%"=="" set "MSVC_DIR=C:\Program Files (x86)\Microsoft Visual Studio\%MSVC_VER%\Professional\VC\Auxiliary\Build"
